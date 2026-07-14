@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "month": "2026-03",
+  "sessions": [
+    {
+      "date": "2026-03-03",
+      "activity_type": "run",
+      "target_description": "Core: 5 x (600m, 1 min rec, 400m); 200m jog/walk\n800/1500: 3 x (600,1 min rec, 200) 4 min bet sets\nLocation: Track\nRaces: 5 x (600m, 1 min rec, 400m); 200m jog/walk rec; 1 mile",
+      "structured_definition": null
+    },
+    {
+      "date": "2026-03-05",
+      "activity_type": "run",
+      "target_description": "Core: 3 x 1 lap (c 1.9k), 2 min rec\n800/1500: 3 x 150m, 3 x 100m, 3 x 50m , walk back recovery\nLocation: BMW/Go Outdoors loop",
+      "structured_definition": {
+        "segments": [
+          {
+            "kind": "warmup",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          },
+          {
+            "kind": "work",
+            "repeat_count": 3,
+            "target_distance_meters": 150.0
+          },
+          {
+            "kind": "cooldown",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          }
+        ],
+        "summary": "3 x 150m"
+      }
+    },
+    {
+      "date": "2026-03-10",
+      "activity_type": "run",
+      "target_description": "Core: 12 x 400m, 1 min rec; 4 x 50m strides\n800/1500: 300m, 250m, 200m, 150m, 100m, 4 min rec\nLocation: Track\nRaces: 12 x 400m, 1 min rec; 1 mile",
+      "structured_definition": {
+        "segments": [
+          {
+            "kind": "warmup",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          },
+          {
+            "kind": "work",
+            "repeat_count": 12,
+            "target_distance_meters": 400.0
+          },
+          {
+            "kind": "rest",
+            "repeat_count": 12,
+            "target_duration_seconds": 60.0
+          },
+          {
+            "kind": "cooldown",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          }
+        ],
+        "summary": "12 x 400m"
+      }
+    },
+    {
+      "date": "2026-03-12",
+      "activity_type": "run",
+      "target_description": "Core: 30 min progression, pick up pace every 5 mins so last 5 mins @ 10k\n800/1500: 6-8 x 80m - 100m strides\nLocation: Embankment",
+      "structured_definition": {
+        "segments": [
+          {
+            "kind": "warmup",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          },
+          {
+            "kind": "work",
+            "repeat_count": 8,
+            "target_distance_meters": 80.0
+          },
+          {
+            "kind": "cooldown",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          }
+        ],
+        "summary": "8 x 80m"
+      }
+    },
+    {
+      "date": "2026-03-17",
+      "activity_type": "run",
+      "target_description": "Core: 6 x 800m, 2 min rec; 4 x 200m, 1 min rec\n800/1500: 2 x (2 x 800m, 3 min rec), 8 min bet sets\nLocation: Track\nRaces: 6-8 x 1000m, 90 sec rec",
+      "structured_definition": {
+        "segments": [
+          {
+            "kind": "warmup",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          },
+          {
+            "kind": "work",
+            "repeat_count": 6,
+            "target_distance_meters": 800.0
+          },
+          {
+            "kind": "rest",
+            "repeat_count": 6,
+            "target_duration_seconds": 120.0
+          },
+          {
+            "kind": "cooldown",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          }
+        ],
+        "summary": "6 x 800m"
+      }
+    },
+    {
+      "date": "2026-03-19",
+      "activity_type": "run",
+      "target_description": "Core: 4 x 6 min LT, 90 sec rec; 2 x 2 min, 1 min rec\n800/1500: 3 x 6 min LT, 90 sec rec; 2 x 1 min, 1 min rec\nLocation: Embankment",
+      "structured_definition": null
+    },
+    {
+      "date": "2026-03-24",
+      "activity_type": "run",
+      "target_description": "Core: 4 x (500m, 300m ,200m, 1 min rec bet reps); 4 min bet sets; 4 x 50m strides\n800/1500: 2 x (2x500m, 1 min rec), 8 min bet sets\nLocation: Track\nRaces: 4-6 x 2k@MP, 2 min jog recovery",
+      "structured_definition": {
+        "segments": [
+          {
+            "kind": "warmup",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          },
+          {
+            "kind": "work",
+            "repeat_count": 4,
+            "target_distance_meters": 50.0
+          },
+          {
+            "kind": "cooldown",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          }
+        ],
+        "summary": "4 x 50m"
+      }
+    },
+    {
+      "date": "2026-03-26",
+      "activity_type": "run",
+      "target_description": "Core: 1.5 lap, 90s rec; 5 x 30s hill, jog back rec; 1 lap, 90s rec; 5 x 30s hill, jog back rec; 0.5 lap\n800/1500: 1.5 lap, 90s rec; 5 x 30s hill, jog back rec; full rec; 5 x 30s hill, jog back rec\nLocation: Haylands Way",
+      "structured_definition": null
+    },
+    {
+      "date": "2026-03-31",
+      "activity_type": "run",
+      "target_description": "Core: 1 mile LT, 1 min rec; 12 x 200m, 200m jog rec\n800/1500: 12 x 200m, 200m jog rec\nLocation: Track\nRaces: 3-4 x 4k@MP, 2 min recovery",
+      "structured_definition": {
+        "segments": [
+          {
+            "kind": "warmup",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          },
+          {
+            "kind": "work",
+            "repeat_count": 12,
+            "target_distance_meters": 200.0
+          },
+          {
+            "kind": "cooldown",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          }
+        ],
+        "summary": "12 x 200m"
+      }
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "month": "2026-04",
+  "sessions": [
+    {
+      "date": "2026-04-02",
+      "activity_type": "run",
+      "target_description": "Core: 3 x 10 min LT, 2 min rec\n800/1500: 3 x 6 min LT, 2 min rec; 4 x 30 sec, 30 sec rec\nLocation: Embankment",
+      "structured_definition": null
+    },
+    {
+      "date": "2026-04-07",
+      "activity_type": "run",
+      "target_description": "Core: 3 x (1200m, 1 min rec, 400m); 4 min bet sets; 4 x 50m strides\n800/1500: 2 x (600m, 400m, 1 min rec); 8 min bet sets\nLocation: Track\nRaces: 10-12 x 500m; 1 min rec",
+      "structured_definition": {
+        "segments": [
+          {
+            "kind": "warmup",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          },
+          {
+            "kind": "work",
+            "repeat_count": 4,
+            "target_distance_meters": 50.0
+          },
+          {
+            "kind": "cooldown",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          }
+        ],
+        "summary": "4 x 50m"
+      }
+    },
+    {
+      "date": "2026-04-09",
+      "activity_type": "run",
+      "target_description": "Core: 4 x (1 min, 30s rec, 1 min, 1 min rec, 1 lap); 2 mins bet sets\n800/1500: 2 x (1 min, 30s rec, 1 min, 1 min rec, 1 lap); 2 mins bet sets; 2 x (1 min, 30s rec, 1 min)\nLocation: Mexican loop",
+      "structured_definition": null
+    },
+    {
+      "date": "2026-04-14",
+      "activity_type": "run",
+      "target_description": "Core: 2k LT; 2 min rec; 5 x 400m, 1 min rec (2 min after last 400); 2k LT\n800/1500: 2 x (2 x 800m, 3 min rec), 8 min bet sets\nLocation: Track",
+      "structured_definition": {
+        "segments": [
+          {
+            "kind": "warmup",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          },
+          {
+            "kind": "work",
+            "repeat_count": 5,
+            "target_distance_meters": 400.0
+          },
+          {
+            "kind": "rest",
+            "repeat_count": 5,
+            "target_duration_seconds": 60.0
+          },
+          {
+            "kind": "cooldown",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          }
+        ],
+        "summary": "5 x 400m"
+      }
+    },
+    {
+      "date": "2026-04-16",
+      "activity_type": "run",
+      "target_description": "Core: 2 x 12 min LT, 2 min rec; 2 x 800m, 1 min rec @ 10k,\n800/1500: 2 x 10 min LT, 2 min rec\nLocation: Embankment",
+      "structured_definition": {
+        "segments": [
+          {
+            "kind": "warmup",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          },
+          {
+            "kind": "work",
+            "repeat_count": 2,
+            "target_distance_meters": 800.0
+          },
+          {
+            "kind": "rest",
+            "repeat_count": 2,
+            "target_duration_seconds": 60.0
+          },
+          {
+            "kind": "cooldown",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          }
+        ],
+        "summary": "2 x 800m"
+      }
+    },
+    {
+      "date": "2026-04-21",
+      "activity_type": "run",
+      "target_description": "Core: Alternations - 4-5 miles 800m@10k/800m steady\n800/1500: 3-5 x 800m, 90 sec rec\nLocation: Track",
+      "structured_definition": {
+        "segments": [
+          {
+            "kind": "warmup",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          },
+          {
+            "kind": "work",
+            "repeat_count": 5,
+            "target_distance_meters": 800.0
+          },
+          {
+            "kind": "rest",
+            "repeat_count": 5,
+            "target_duration_seconds": 90.0
+          },
+          {
+            "kind": "cooldown",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          }
+        ],
+        "summary": "5 x 800m"
+      }
+    },
+    {
+      "date": "2026-04-23",
+      "activity_type": "run",
+      "target_description": "Core: 20 min LT; 3 min easy; 5 min @10k\n800/1500: 15 min LT; 3 min easy; 4 x 1 min, 1 min rec\nLocation: Priory",
+      "structured_definition": null
+    },
+    {
+      "date": "2026-04-28",
+      "activity_type": "run",
+      "target_description": "Core: 3 x (600m ,600m, 400m, 1 min rec bet reps); 3 min bet sets\n800/1500: 2 x (600m, 400m, 1 min rec); 10 min bet sets\nLocation: Track",
+      "structured_definition": null
+    },
+    {
+      "date": "2026-04-30",
+      "activity_type": "run",
+      "target_description": "Core: 5 laps continuous\n800/1500: 3 laps continuous\nLocation: Flyover bridge",
+      "structured_definition": null
+    }
+  ]
+}

@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "month": "2026-05",
+  "sessions": [
+    {
+      "date": "2026-05-02",
+      "activity_type": "run",
+      "target_description": "Core: Track session - longer drills; primarily targeting 800/1500 but can accommodate other training needs\nLocation: Track",
+      "structured_definition": null
+    },
+    {
+      "date": "2026-05-05",
+      "activity_type": "run",
+      "target_description": "Core: 2000m @10k, 2 min rec; 400m @3k, 4 min rec, 1200m @10k, 2 min rec; 400m @3k, 4 min rec; , 800m @ 10k, 2 min rec, 400m @3k\n800/1500: 2 x 1600m @ 3k, 5 mins rec; 4 x 60m\nLocation: Track\nRaces: Wednesday 6th - EMAC\nSaturday 9th - Beds T&F Champs, Watford",
+      "structured_definition": {
+        "segments": [
+          {
+            "kind": "warmup",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          },
+          {
+            "kind": "work",
+            "repeat_count": 2,
+            "target_distance_meters": 1600.0
+          },
+          {
+            "kind": "rest",
+            "repeat_count": 2,
+            "target_duration_seconds": 300.0
+          },
+          {
+            "kind": "cooldown",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          }
+        ],
+        "summary": "2 x 1600m"
+      }
+    },
+    {
+      "date": "2026-05-07",
+      "activity_type": "run",
+      "target_description": "Core: 5 x (1 min, 30s rec, 1 min, 1 min rec, 1 lap); 2 mins bet sets\n800/1500: 3 x (1 min, 30s rec, 1 min, 1 min rec, 1 lap); 2 mins bet sets\nLocation: Mexican Loop",
+      "structured_definition": null
+    },
+    {
+      "date": "2026-05-12",
+      "activity_type": "run",
+      "target_description": "Core: 3 x (4x400@5k, 1 min rec), 4 min bet sets\n800/1500: 3 x (3x400@1500, 1 min rec), 4 min bet sets\nLocation: Track\nRaces: Wednesday 13th - Watford Open\nFriday 15th - Blisworth 5\nSaturday 16th - SAL, MK",
+      "structured_definition": null
+    },
+    {
+      "date": "2026-05-14",
+      "activity_type": "run",
+      "target_description": "Core: Alternations - 4-5 x  (400m @ 5k; 800m steady); 4 x 60m\n800/1500: 1 mile LT; 4 x 300m @ 800, 3 min rec; 4 x 60m\nLocation: Track",
+      "structured_definition": {
+        "segments": [
+          {
+            "kind": "warmup",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          },
+          {
+            "kind": "work",
+            "repeat_count": 4,
+            "target_distance_meters": 60.0
+          },
+          {
+            "kind": "cooldown",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          }
+        ],
+        "summary": "4 x 60m"
+      }
+    },
+    {
+      "date": "2026-05-19",
+      "activity_type": "run",
+      "target_description": "Core: 4 x (800m @5k, 1 min rec, 400m @3k), 3 min bet sets\n800/1500: 2 x (2x400m, 30s rec); 8 min bet sets\nLocation: Track",
+      "structured_definition": {
+        "segments": [
+          {
+            "kind": "warmup",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          },
+          {
+            "kind": "work",
+            "repeat_count": 2,
+            "target_distance_meters": 400.0
+          },
+          {
+            "kind": "rest",
+            "repeat_count": 2,
+            "target_duration_seconds": 30.0
+          },
+          {
+            "kind": "cooldown",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          }
+        ],
+        "summary": "2 x 400m"
+      }
+    },
+    {
+      "date": "2026-05-21",
+      "activity_type": "run",
+      "target_description": "Core: 4 x 6 mins @LT, 90s rec; 4 x 1 min@5k, 1 min rec\n800/1500: 3 x 1200m @ 3k; 3 min rec\nLocation: Cycle track",
+      "structured_definition": {
+        "segments": [
+          {
+            "kind": "warmup",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          },
+          {
+            "kind": "work",
+            "repeat_count": 3,
+            "target_distance_meters": 1200.0
+          },
+          {
+            "kind": "rest",
+            "repeat_count": 3,
+            "target_duration_seconds": 180.0
+          },
+          {
+            "kind": "cooldown",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          }
+        ],
+        "summary": "3 x 1200m"
+      }
+    },
+    {
+      "date": "2026-05-23",
+      "activity_type": "run",
+      "target_description": "Core: Track session - longer drills; primarily targeting 800/1500 but can accommodate other training needs\nLocation: Track",
+      "structured_definition": null
+    },
+    {
+      "date": "2026-05-23",
+      "activity_type": "run",
+      "target_description": "Core: Track session - longer drills; primarily targeting 800/1500 but can accommodate other training needs\nLocation: Track",
+      "structured_definition": null
+    },
+    {
+      "date": "2026-05-26",
+      "activity_type": "run",
+      "target_description": "Core: 3 x (3 x 600m with1 min rec) 3 min bet sets; 4 x 100m\n800/1500: 2 x (2 x 800m @1500, 3 min rec); 8 min bet sets; 4 x 60m\nLocation: Track\nRaces: Wednesday 27th - Watford Open (1500/3000m)",
+      "structured_definition": {
+        "segments": [
+          {
+            "kind": "warmup",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          },
+          {
+            "kind": "work",
+            "repeat_count": 3,
+            "target_distance_meters": 600.0
+          },
+          {
+            "kind": "rest",
+            "repeat_count": 3,
+            "target_duration_seconds": 60.0
+          },
+          {
+            "kind": "cooldown",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          }
+        ],
+        "summary": "3 x 600m"
+      }
+    },
+    {
+      "date": "2026-05-28",
+      "activity_type": "run",
+      "target_description": "Core: 1k @ LT, 2 min rec; 6 min Kenyan hills - Cemetery Hill; 1k steady; 5 x 15s Robbin Hill, jog back rec\n800/1500: 1k @ LT, 2 min rec; 6 min Kenyan hills - Cemetery Hill; 1k steady; 5 x 15s Robbin Hill, jog back rec\nLocation: Bedford Park Hills",
+      "structured_definition": null
+    }
+  ]
+}
