@@ -5,7 +5,8 @@
     {
       "date": "2026-08-04",
       "activity_type": "run",
-      "target_description": "Core: 4 x 1600m @ 10k, 1 min rec\n800/1500: 4 x 600m @ 1500, 5 min rec\nLocation: Track\nRaces: Wednesday 5th - Watford Open - 800/3000\nSaturday 8th - SAL",
+      "target_description": "Core: 4 x 1600m @ 10k, 1 min rec\nAlternative (800/1500): 4 x 600m @ 1500, 5 min rec",
+      "instructions": "Location: Track\nRaces: Wednesday 5th - Watford Open - 800/3000\nSaturday 8th - SAL",
       "structured_definition": {
         "segments": [
           {
@@ -35,25 +36,29 @@
     {
       "date": "2026-08-06",
       "activity_type": "run",
-      "target_description": "Core: 3 x 8 mins LT, 90s rec\n800/1500: 1 mile @ LT; 2 x (3x200 @ 800, equal rec); 10 min bet sets\nLocation: Priory",
+      "target_description": "Core: 3 x 8 mins LT, 90s rec\nAlternative (800/1500): 1 mile @ LT; 2 x (3x200 @ 800, equal rec); 10 min bet sets",
+      "instructions": "Location: Priory",
       "structured_definition": null
     },
     {
       "date": "2026-08-11",
       "activity_type": "run",
-      "target_description": "Core: 3-4 x (800m, 1 min rec, 800m)\n800/1500: 1 mile LT; 5 x 400 @ increasing pace, 3-5 min rec\nLocation: Track",
+      "target_description": "Core: 3-4 x (800m, 1 min rec, 800m)\nAlternative (800/1500): 1 mile LT; 5 x 400 @ increasing pace, 3-5 min rec",
+      "instructions": "Location: Track",
       "structured_definition": null
     },
     {
       "date": "2026-08-13",
       "activity_type": "run",
-      "target_description": "Core: 4 x (1 min, 30s rec, 1 min, 1 min rec, 1 lap); 2 min bet sets\n800/1500: 3 x (1 min, 30s rec, 1 min, 1 min rec, 1 lap); 2 min bet sets\nLocation: Mexican Loop",
+      "target_description": "Core: 4 x (1 min, 30s rec, 1 min, 1 min rec, 1 lap); 2 min bet sets\nAlternative (800/1500): 3 x (1 min, 30s rec, 1 min, 1 min rec, 1 lap); 2 min bet sets",
+      "instructions": "Location: Mexican Loop",
       "structured_definition": null
     },
     {
       "date": "2026-08-18",
       "activity_type": "run",
-      "target_description": "Core: 1 mile LT, 2 min rec; 12 x 200m @ 10k, 200m jog rec; 1 mile LT\nLocation: Track\nRaces: Wednesday 19th - Watford Open - 1500/3000",
+      "target_description": "Core: 1 mile LT, 2 min rec; 12 x 200m @ 10k, 200m jog rec; 1 mile LT",
+      "instructions": "Location: Track\nRaces: Wednesday 19th - Watford Open - 1500/3000",
       "structured_definition": {
         "segments": [
           {
@@ -78,19 +83,22 @@
     {
       "date": "2026-08-20",
       "activity_type": "run",
-      "target_description": "Core: 3 x 10 min LT, 90s rec\nLocation: Embankment",
+      "target_description": "Core: 3 x 10 min LT, 90s rec",
+      "instructions": "Location: Embankment",
       "structured_definition": null
     },
     {
       "date": "2026-08-25",
       "activity_type": "run",
-      "target_description": "Core: 3-4 x (1200m @10k,30s rec, 400m @ 3k); 3 min bet sets\nLocation: Track\nNote: Tuesday - James leading",
+      "target_description": "Core: 3-4 x (1200m @10k,30s rec, 400m @ 3k); 3 min bet sets",
+      "instructions": "Location: Track\nNote: Tuesday - James leading",
       "structured_definition": null
     },
     {
       "date": "2026-08-27",
       "activity_type": "run",
-      "target_description": "Core: 5 continuous loops\nLocation: Flyover bridge",
+      "target_description": "Core: 5 continuous loops",
+      "instructions": "Location: Flyover bridge",
       "structured_definition": null
     }
   ]

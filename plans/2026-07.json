@@ -5,13 +5,15 @@
     {
       "date": "2026-07-02",
       "activity_type": "run",
-      "target_description": "Core: 8k progression run - start slowly, pick up pace each km to reach LT for last 2-3km\n800/1500: 4 x 6 mins LT, 2 min rec; 4 x 1 min, 1 min rec\nNote: Thursday - stadium closed so no organised session\nRaces: Wednesday 1st - EMAC\nSaturday 4th - Newport Pagnell 5k",
+      "target_description": "Core: 8k progression run - start slowly, pick up pace each km to reach LT for last 2-3km\nAlternative (800/1500): 4 x 6 mins LT, 2 min rec; 4 x 1 min, 1 min rec",
+      "instructions": "Note: Thursday - stadium closed so no organised session\nRaces: Wednesday 1st - EMAC\nSaturday 4th - Newport Pagnell 5k",
       "structured_definition": null
     },
     {
       "date": "2026-07-07",
       "activity_type": "run",
-      "target_description": "Core: 8 x 600m @ 5k, 90 sec rec\n800/1500: 3 x 600m @ 1500, 5 min rec\nLocation: Track\nRaces: Wednesday 8th - Watford Open - 3000 (Sold out)",
+      "target_description": "Core: 8 x 600m @ 5k, 90 sec rec\nAlternative (800/1500): 3 x 600m @ 1500, 5 min rec",
+      "instructions": "Location: Track\nRaces: Wednesday 8th - Watford Open - 3000 (Sold out)",
       "structured_definition": {
         "segments": [
           {
@@ -41,7 +43,8 @@
     {
       "date": "2026-07-09",
       "activity_type": "run",
-      "target_description": "Core: 6 x 800m @ LT, 90 sec rec; 4 x 200m, walk back recovery\n800/1500: 1200m LT; 4 x (300m, 30s rec, 200m); 5 min bet sets\nLocation: Track",
+      "target_description": "Core: 6 x 800m @ LT, 90 sec rec; 4 x 200m, walk back recovery\nAlternative (800/1500): 1200m LT; 4 x (300m, 30s rec, 200m); 5 min bet sets",
+      "instructions": "Location: Track",
       "structured_definition": {
         "segments": [
           {
@@ -71,13 +74,15 @@
     {
       "date": "2026-07-11",
       "activity_type": "run",
-      "target_description": "Core: Track session - longer drills; primarily targeting 800/1500 but can accommodate other training needs\nLocation: Track",
+      "target_description": "Core: Track session - longer drills; primarily targeting 800/1500 but can accommodate other training needs",
+      "instructions": "Location: Track",
       "structured_definition": null
     },
     {
       "date": "2026-07-14",
       "activity_type": "run",
-      "target_description": "Core: 12 x 400m @ 10k, decreasing recovery - 90s for reps 1-4; 60s for reps 5-8; 30s for reps 9-12\n800/1500: 8 x 400m @ 1500, equal rec;\nLocation: Track\nNote: Tuesday - James leading\nRaces: Sunday 19th - SAL",
+      "target_description": "Core: 12 x 400m @ 10k, decreasing recovery - 90s for reps 1-4; 60s for reps 5-8; 30s for reps 9-12\nAlternative (800/1500): 8 x 400m @ 1500, equal rec;",
+      "instructions": "Location: Track\nNote: Tuesday - James leading\nRaces: Sunday 19th - SAL",
       "structured_definition": {
         "segments": [
           {
@@ -107,7 +112,8 @@
     {
       "date": "2026-07-16",
       "activity_type": "run",
-      "target_description": "Core: 4 x 1200m @ 5k, 90s rec\n800/1500: 1 mile @ LT; 6 x 300m @ 1500, equal rec\nLocation: Track",
+      "target_description": "Core: 4 x 1200m @ 5k, 90s rec\nAlternative (800/1500): 1 mile @ LT; 6 x 300m @ 1500, equal rec",
+      "instructions": "Location: Track",
       "structured_definition": {
         "segments": [
           {
@@ -137,7 +143,8 @@
     {
       "date": "2026-07-21",
       "activity_type": "run",
-      "target_description": "Core: 3-4 x (800m @5k, 90s rec, 600m @5k); 3 min bet sets\n800/1500: 5 x 800m @ 3k, 90s rec\nLocation: Track\nRaces: Wednesday 22nd - Doug Anderson 5k\nWednesday 22nd - Watford Open - 1500/3000",
+      "target_description": "Core: 3-4 x (800m @5k, 90s rec, 600m @5k); 3 min bet sets\nAlternative (800/1500): 5 x 800m @ 3k, 90s rec",
+      "instructions": "Location: Track\nRaces: Wednesday 22nd - Doug Anderson 5k\nWednesday 22nd - Watford Open - 1500/3000",
       "structured_definition": {
         "segments": [
           {
@@ -167,13 +174,15 @@
     {
       "date": "2026-07-23",
       "activity_type": "run",
-      "target_description": "Core: 5 x (1 min, 30s rec, 1 min, 1 min rec, 1 lap); 2 min bet sets\n800/1500: 3 x (1 min, 30s rec, 1 min, 1 min rec, 1 lap); 2 min bet sets\nLocation: Mexican Loop",
+      "target_description": "Core: 5 x (1 min, 30s rec, 1 min, 1 min rec, 1 lap); 2 min bet sets\nAlternative (800/1500): 3 x (1 min, 30s rec, 1 min, 1 min rec, 1 lap); 2 min bet sets",
+      "instructions": "Location: Mexican Loop",
       "structured_definition": null
     },
     {
       "date": "2026-07-28",
       "activity_type": "run",
-      "target_description": "Core: 2 x (6 x 500m @95% 5k, 30s rec); 4 min bet sets\n800/1500: 1000m, 3 min rec, 600m; 10 min rec; 600m, 3 min rec, 600m; 10  min rec; 200m\nLocation: Track\nRaces: Wednesday 29th - EMAC",
+      "target_description": "Core: 2 x (6 x 500m @95% 5k, 30s rec); 4 min bet sets\nAlternative (800/1500): 1000m, 3 min rec, 600m; 10 min rec; 600m, 3 min rec, 600m; 10  min rec; 200m",
+      "instructions": "Location: Track\nRaces: Wednesday 29th - EMAC",
       "structured_definition": {
         "segments": [
           {
@@ -203,7 +212,8 @@
     {
       "date": "2026-07-30",
       "activity_type": "run",
-      "target_description": "Core: 1k @ LT, 2 min rec; 5 x 30s Robbin Hill, jog back rec; 1k @ LT, 2 min rec; 5 x 30s Cemetery Hill, jog back rec\n800/1500: 1k @ LT, 2 min rec; 5 x 30s Robbin Hill, jog back rec; 1k @ LT, 2 min rec; 5 x 30s Cemetery Hill, jog back rec\nLocation: Bedford Park",
+      "target_description": "Core: 1k @ LT, 2 min rec; 5 x 30s Robbin Hill, jog back rec; 1k @ LT, 2 min rec; 5 x 30s Cemetery Hill, jog back rec",
+      "instructions": "Location: Bedford Park",
       "structured_definition": null
     }
   ]
