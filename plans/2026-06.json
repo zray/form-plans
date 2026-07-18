@@ -5,7 +5,7 @@
     {
       "date": "2026-06-02",
       "activity_type": "run",
-      "target_description": "Core: 1600m @5k, 600m @1500, 1200m @ 5k, 400m @1500, 800m @5k, 200m @1500; all with 3 min rec\n800/1500: 4 x 1k @3k, 2 mins rec; 4 x 60m\nLocation: Track\nRaces: Wednesday 3rd - EMAC, Bedford",
+      "target_description": "Core: 1600m @5k, 600m @1500, 1200m @ 5k, 400m @1500, 800m @5k, 200m @1500; all with 3 min rec\n800/1500: 4 x 1k @3k, 2 mins rec; 4 x 60m\nLocation: Track",
       "structured_definition": {
         "segments": [
           {
@@ -31,7 +31,31 @@
       "date": "2026-06-04",
       "activity_type": "run",
       "target_description": "Core: 4 x 6 mins @ 10k, 90s rec; 4 x 1 min @3k, 1 min rec\n800/1500: 2 x 1 mile  LT; 4 x 1 min @1500,  1 min rec\nLocation: Cycle track",
-      "structured_definition": null
+      "structured_definition": {
+        "segments": [
+          {
+            "kind": "warmup",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          },
+          {
+            "kind": "work",
+            "repeat_count": 4,
+            "target_duration_seconds": 360.0
+          },
+          {
+            "kind": "rest",
+            "repeat_count": 4,
+            "target_duration_seconds": 90.0
+          },
+          {
+            "kind": "cooldown",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          }
+        ],
+        "summary": "4 x 6 min"
+      }
     },
     {
       "date": "2026-06-09",
@@ -46,13 +70,8 @@
           },
           {
             "kind": "work",
-            "repeat_count": 3,
+            "repeat_count": 6,
             "target_distance_meters": 800.0
-          },
-          {
-            "kind": "rest",
-            "repeat_count": 3,
-            "target_duration_seconds": 60.0
           },
           {
             "kind": "cooldown",
@@ -60,13 +79,13 @@
             "target_distance_meters": 2000.0
           }
         ],
-        "summary": "3 x 800m"
+        "summary": "6 x 800m"
       }
     },
     {
       "date": "2026-06-11",
       "activity_type": "run",
-      "target_description": "Core: Alternations - 4-5 x  (600m @ 5k; 600m steady)\n800/1500: 12 x 300m @1500, equal rec\nLocation: Track\nRaces: Friday 12th - Marston 5k\nSaturday 13th - Greensand Ridge Relay",
+      "target_description": "Core: Alternations - 4-5 x  (600m @ 5k; 600m steady)\n800/1500: 12 x 300m @1500, equal rec\nLocation: Track",
       "structured_definition": {
         "segments": [
           {
@@ -76,8 +95,8 @@
           },
           {
             "kind": "work",
-            "repeat_count": 12,
-            "target_distance_meters": 300.0
+            "repeat_count": 4,
+            "target_distance_meters": 600.0
           },
           {
             "kind": "cooldown",
@@ -85,7 +104,7 @@
             "target_distance_meters": 2000.0
           }
         ],
-        "summary": "12 x 300m"
+        "summary": "4 x 600m"
       }
     },
     {
@@ -97,7 +116,7 @@
     {
       "date": "2026-06-16",
       "activity_type": "run",
-      "target_description": "Core: 4 x 800m @3k, 2 mins rec; 4 x 200m @1500, walk back rec\n800/1500: 4 x 800m @3k, 2 mins rec; 4 x 200m @1500, walk back rec\nLocation: Track\nRaces: Sunday 21st - SAL, Bedford",
+      "target_description": "Core: 4 x 800m @3k, 2 mins rec; 4 x 200m @1500, walk back rec\n800/1500: 4 x 800m @3k, 2 mins rec; 4 x 200m @1500, walk back rec\nLocation: Track",
       "structured_definition": {
         "segments": [
           {
@@ -157,7 +176,7 @@
     {
       "date": "2026-06-23",
       "activity_type": "run",
-      "target_description": "Core: 2 x (1000m, 800m, 800m @ 5k, 1 min rec); 5 min bet sets; 4 x 100m\n800/1500: 4 x (400m, 300m, 200m, 1 min rec); 2 min bet sets\nLocation: Track\nRaces: Wednesday 24th - Watford Open (1500/3000m)\nFriday 26th - Beds Open 10k",
+      "target_description": "Core: 2 x (1000m, 800m, 800m @ 5k, 1 min rec); 5 min bet sets; 4 x 100m\n800/1500: 4 x (400m, 300m, 200m, 1 min rec); 2 min bet sets\nLocation: Track",
       "structured_definition": {
         "segments": [
           {
@@ -167,8 +186,13 @@
           },
           {
             "kind": "work",
+            "repeat_count": 2,
+            "target_distance_meters": 1000.0
+          },
+          {
+            "kind": "work",
             "repeat_count": 4,
-            "target_distance_meters": 100.0
+            "target_distance_meters": 800.0
           },
           {
             "kind": "cooldown",
@@ -176,14 +200,38 @@
             "target_distance_meters": 2000.0
           }
         ],
-        "summary": "4 x 100m"
+        "summary": "2 x 1000m + 4 x 800m"
       }
     },
     {
       "date": "2026-06-25",
       "activity_type": "run",
       "target_description": "Core: 1k @ LT, 2 min rec; 5 x 30s Robbin Hill, jog back rec; 1k @ LT, 2 min rec; 5 x 30s Cemetery Hill, job back rec\n800/1500: 1k @ LT, 2 min rec; 5 x 30s Robbin Hill, jog back rec; 1k @ LT, 2 min rec; 5 x 30s Cemetery Hill, job back rec\nLocation: Bedford Park Hills",
-      "structured_definition": null
+      "structured_definition": {
+        "segments": [
+          {
+            "kind": "warmup",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          },
+          {
+            "kind": "work",
+            "repeat_count": 5,
+            "target_duration_seconds": 30.0
+          },
+          {
+            "kind": "rest",
+            "repeat_count": 5,
+            "target_duration_seconds": 120.0
+          },
+          {
+            "kind": "cooldown",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          }
+        ],
+        "summary": "5 x 30s"
+      }
     },
     {
       "date": "2026-06-27",

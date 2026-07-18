@@ -5,13 +5,37 @@
     {
       "date": "2026-07-02",
       "activity_type": "run",
-      "target_description": "Core: 8k progression run - start slowly, pick up pace each km to reach LT for last 2-3km\n800/1500: 4 x 6 mins LT, 2 min rec; 4 x 1 min, 1 min rec\nNote: Thursday - stadium closed so no organised session\nRaces: Wednesday 1st - EMAC\nSaturday 4th - Newport Pagnell 5k",
-      "structured_definition": null
+      "target_description": "Core: 8k progression run - start slowly, pick up pace each km to reach LT for last 2-3km\n800/1500: 4 x 6 mins LT, 2 min rec; 4 x 1 min, 1 min rec\nNote: Thursday - stadium closed so no organised session",
+      "structured_definition": {
+        "segments": [
+          {
+            "kind": "warmup",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          },
+          {
+            "kind": "work",
+            "repeat_count": 4,
+            "target_duration_seconds": 360.0
+          },
+          {
+            "kind": "rest",
+            "repeat_count": 4,
+            "target_duration_seconds": 120.0
+          },
+          {
+            "kind": "cooldown",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          }
+        ],
+        "summary": "4 x 6 min"
+      }
     },
     {
       "date": "2026-07-07",
       "activity_type": "run",
-      "target_description": "Core: 8 x 600m @ 5k, 90 sec rec\n800/1500: 3 x 600m @ 1500, 5 min rec\nLocation: Track\nRaces: Wednesday 8th - Watford Open - 3000 (Sold out)",
+      "target_description": "Core: 8 x 600m @ 5k, 90 sec rec\n800/1500: 3 x 600m @ 1500, 5 min rec\nLocation: Track",
       "structured_definition": {
         "segments": [
           {
@@ -77,7 +101,7 @@
     {
       "date": "2026-07-14",
       "activity_type": "run",
-      "target_description": "Core: 12 x 400m @ 10k, decreasing recovery - 90s for reps 1-4; 60s for reps 5-8; 30s for reps 9-12\n800/1500: 8 x 400m @ 1500, equal rec;\nLocation: Track\nNote: Tuesday - James leading\nRaces: Sunday 19th - SAL",
+      "target_description": "Core: 12 x 400m @ 10k, decreasing recovery - 90s for reps 1-4; 60s for reps 5-8; 30s for reps 9-12\n800/1500: 8 x 400m @ 1500, equal rec;\nLocation: Track\nNote: Tuesday - James leading",
       "structured_definition": {
         "segments": [
           {
@@ -137,7 +161,7 @@
     {
       "date": "2026-07-21",
       "activity_type": "run",
-      "target_description": "Core: 3-4 x (800m @5k, 90s rec, 600m @5k); 3 min bet sets\n800/1500: 5 x 800m @ 3k, 90s rec\nLocation: Track\nRaces: Wednesday 22nd - Doug Anderson 5k\nWednesday 22nd - Watford Open - 1500/3000",
+      "target_description": "Core: 3-4 x (800m @5k, 90s rec, 600m @5k); 3 min bet sets\n800/1500: 5 x 800m @ 3k, 90s rec\nLocation: Track",
       "structured_definition": {
         "segments": [
           {
@@ -147,13 +171,13 @@
           },
           {
             "kind": "work",
-            "repeat_count": 5,
+            "repeat_count": 3,
             "target_distance_meters": 800.0
           },
           {
-            "kind": "rest",
-            "repeat_count": 5,
-            "target_duration_seconds": 90.0
+            "kind": "work",
+            "repeat_count": 3,
+            "target_distance_meters": 600.0
           },
           {
             "kind": "cooldown",
@@ -161,19 +185,13 @@
             "target_distance_meters": 2000.0
           }
         ],
-        "summary": "5 x 800m"
+        "summary": "3 x 800m + 3 x 600m"
       }
     },
     {
       "date": "2026-07-23",
       "activity_type": "run",
       "target_description": "Core: 5 x (1 min, 30s rec, 1 min, 1 min rec, 1 lap); 2 min bet sets\n800/1500: 3 x (1 min, 30s rec, 1 min, 1 min rec, 1 lap); 2 min bet sets\nLocation: Mexican Loop",
-      "structured_definition": null
-    },
-    {
-      "date": "2026-07-28",
-      "activity_type": "run",
-      "target_description": "Core: 2 x (6 x 500m @95% 5k, 30s rec); 4 min bet sets\n800/1500: 1000m, 3 min rec, 600m; 10 min rec; 600m, 3 min rec, 600m; 10  min rec; 200m\nLocation: Track\nRaces: Wednesday 29th - EMAC",
       "structured_definition": {
         "segments": [
           {
@@ -183,12 +201,12 @@
           },
           {
             "kind": "work",
-            "repeat_count": 6,
-            "target_distance_meters": 500.0
+            "repeat_count": 10,
+            "target_duration_seconds": 60.0
           },
           {
             "kind": "rest",
-            "repeat_count": 6,
+            "repeat_count": 10,
             "target_duration_seconds": 30.0
           },
           {
@@ -197,14 +215,68 @@
             "target_distance_meters": 2000.0
           }
         ],
-        "summary": "6 x 500m"
+        "summary": "10 x 1 min"
+      }
+    },
+    {
+      "date": "2026-07-28",
+      "activity_type": "run",
+      "target_description": "Core: 2 x (6 x 500m @95% 5k, 30s rec); 4 min bet sets\n800/1500: 1000m, 3 min rec, 600m; 10 min rec; 600m, 3 min rec, 600m; 10  min rec; 200m\nLocation: Track",
+      "structured_definition": {
+        "segments": [
+          {
+            "kind": "warmup",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          },
+          {
+            "kind": "work",
+            "repeat_count": 12,
+            "target_distance_meters": 500.0
+          },
+          {
+            "kind": "rest",
+            "repeat_count": 12,
+            "target_duration_seconds": 30.0
+          },
+          {
+            "kind": "cooldown",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          }
+        ],
+        "summary": "12 x 500m"
       }
     },
     {
       "date": "2026-07-30",
       "activity_type": "run",
       "target_description": "Core: 1k @ LT, 2 min rec; 5 x 30s Robbin Hill, jog back rec; 1k @ LT, 2 min rec; 5 x 30s Cemetery Hill, jog back rec\n800/1500: 1k @ LT, 2 min rec; 5 x 30s Robbin Hill, jog back rec; 1k @ LT, 2 min rec; 5 x 30s Cemetery Hill, jog back rec\nLocation: Bedford Park",
-      "structured_definition": null
+      "structured_definition": {
+        "segments": [
+          {
+            "kind": "warmup",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          },
+          {
+            "kind": "work",
+            "repeat_count": 5,
+            "target_duration_seconds": 30.0
+          },
+          {
+            "kind": "rest",
+            "repeat_count": 5,
+            "target_duration_seconds": 120.0
+          },
+          {
+            "kind": "cooldown",
+            "repeat_count": 1,
+            "target_distance_meters": 2000.0
+          }
+        ],
+        "summary": "5 x 30s"
+      }
     }
   ]
 }

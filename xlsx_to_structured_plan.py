@@ -31,15 +31,18 @@ about where a session's date/description live:
   - Column D: location (optional).
   - Column E: "Core session" description.
   - Column G: "800/1500" alternative session description (optional).
-  - Column I: "Potential Races" note (optional).
+  - Column I: "Potential Races" note — intentionally not extracted; it's a
+    calendar FYI about upcoming races, not part of that day's workout.
 
 Structured-interval extraction (the one thing this script does that the
 Swift importer doesn't) is best-effort: a session description is only
-given a `structured_definition` when it matches a recognizable
-"N x Dm" pattern. Rows that don't match keep `structured_definition: null`
-and fall back to being a plain free-text planned session, same as today —
-partial coverage across ~2 years of variably-worded spreadsheets is an
-acceptable, non-blocking outcome.
+given a `structured_definition` when it matches a recognizable "N x
+<work>" pattern (distance in meters, or a duration in minutes/seconds),
+including the common club-shorthand nested form "N x (<work>, <rest>)"
+and "N x (M x <work>, <rest>)". Rows that don't match keep
+`structured_definition: null` and fall back to being a plain free-text
+planned session, same as today — partial coverage across ~2 years of
+variably-worded spreadsheets is an acceptable, non-blocking outcome.
 """
 
 import argparse
@@ -57,11 +60,32 @@ from openpyxl.utils import column_index_from_string
 # written out per-row.
 DEFAULT_WARMUP_COOLDOWN_METERS = 2000.0
 
-INTERVAL_PATTERN = re.compile(r"(\d+)\s*x\s*(\d+)\s*m\b", re.IGNORECASE)
+DISTANCE_INTERVAL_PATTERN = re.compile(r"(\d+)\s*x\s*(\d+)\s*m\b", re.IGNORECASE)
+MINUTE_INTERVAL_PATTERN = re.compile(r"(\d+)\s*x\s*(\d+)\s*(?:min|mins|minute|minutes)\b", re.IGNORECASE)
+SECOND_INTERVAL_PATTERN = re.compile(r"(\d+)\s*x\s*(\d+)\s*(?:s|sec|secs|second|seconds)\b", re.IGNORECASE)
+# Track distances are sometimes written with the "m" dropped when a pace
+# target follows, e.g. "4x400@5k" or "5 x 400 @ increasing pace" — the "@"
+# is what makes "400" unambiguously a distance rather than a bare number.
+DISTANCE_AT_PACE_PATTERN = re.compile(r"(\d+)\s*x\s*(\d+)\s*@", re.IGNORECASE)
+# The clubs's shorthand for a repeated group, e.g. "5 x (600m, 1 min rec,
+# 400m)" or "3 x (4x400@5k, 1 min rec), 4 min bet sets". A range like
+# "3-4 x (...)" takes the lower bound — repeat_count needs one concrete
+# number, and the lower bound is the conservative (never-overstated) choice.
+NESTED_GROUP_PATTERN = re.compile(r"(\d+)(?:\s*-\s*\d+)?\s*x\s*\(([^)]*)\)", re.IGNORECASE)
+REST_KEYWORD_PATTERN = re.compile(r"\b(?:rec|recovery|rest)\b", re.IGNORECASE)
 RECOVERY_PATTERN = re.compile(
     r"(\d+)\s*(?:s|sec|secs|second|seconds)\s*(?:rec|recovery|rest)?\b|"
     r"(\d+)\s*(?:min|mins|minute|minutes)\s*(?:rec|recovery|rest)?\b",
     re.IGNORECASE,
+)
+# Plain "<N><unit>" work tokens with no "x" multiplier, used when
+# classifying the comma-separated pieces inside a nested group (each piece
+# is implicitly repeated once per outer rep unless it's itself an "N x M"
+# sub-interval).
+WORK_TOKEN_PATTERNS = (
+    (re.compile(r"^(\d+)\s*m\b", re.IGNORECASE), "distance"),
+    (re.compile(r"^(\d+)\s*(?:min|mins|minute|minutes)\b", re.IGNORECASE), "duration_minutes"),
+    (re.compile(r"^(\d+)\s*(?:s|sec|secs|second|seconds)\b", re.IGNORECASE), "duration_seconds"),
 )
 
 
@@ -85,7 +109,7 @@ def cell_date(row, column_letter):
     return None
 
 
-def build_description(day_info, location, core_session, track_session, races):
+def build_description(day_info, location, core_session, track_session):
     lines = []
     if core_session:
         lines.append(f"Core: {core_session}")
@@ -95,44 +119,161 @@ def build_description(day_info, location, core_session, track_session, races):
         lines.append(f"Location: {location}")
     if day_info and "-" in day_info:
         lines.append(f"Note: {day_info}")
-    if races:
-        lines.append(f"Races: {races}")
     return "\n".join(lines)
 
 
-def extract_structured_definition(text):
-    """Best-effort "N x Dm" interval extraction. Returns None if the text
-    doesn't contain a recognizable rep x distance pattern."""
-    if not text:
+def _earliest_flat_match(text):
+    """Returns (match, unit) for the earliest "N x <work>" occurrence in
+    text (distance, minutes, seconds, or an "@"-implied distance), or None."""
+    candidates = []
+    for pattern, unit in (
+        (DISTANCE_INTERVAL_PATTERN, "distance"),
+        (MINUTE_INTERVAL_PATTERN, "duration_minutes"),
+        (SECOND_INTERVAL_PATTERN, "duration_seconds"),
+        (DISTANCE_AT_PACE_PATTERN, "distance"),
+    ):
+        match = pattern.search(text)
+        if match:
+            candidates.append((match.start(), match, unit))
+    if not candidates:
+        return None
+    _, match, unit = min(candidates, key=lambda candidate: candidate[0])
+    return match, unit
+
+
+def _work_segment_and_label(repeat_count, unit, value):
+    if unit == "distance":
+        return (
+            {"kind": "work", "repeat_count": repeat_count, "target_distance_meters": value},
+            f"{repeat_count} x {int(value)}m",
+        )
+    if unit == "duration_minutes":
+        return (
+            {"kind": "work", "repeat_count": repeat_count, "target_duration_seconds": value * 60},
+            f"{repeat_count} x {int(value)} min",
+        )
+    return (
+        {"kind": "work", "repeat_count": repeat_count, "target_duration_seconds": value},
+        f"{repeat_count} x {int(value)}s",
+    )
+
+
+def _recovery_seconds(text):
+    match = RECOVERY_PATTERN.search(text)
+    if not match:
+        return None
+    if match.group(1):
+        return float(match.group(1))
+    return float(match.group(2)) * 60
+
+
+def _classify_inner_token(token):
+    """Classifies one comma-separated piece from inside a "N x (...)" group.
+    Returns ("work", unit, value, occurrences) | ("rest", seconds) | None
+    for a piece with no extractable number (e.g. "1 lap", "bet reps")."""
+    nested = _earliest_flat_match(token)
+    if nested:
+        match, unit = nested
+        return "work", unit, float(match.group(2)), int(match.group(1))
+
+    if REST_KEYWORD_PATTERN.search(token):
+        seconds = _recovery_seconds(token)
+        if seconds is not None:
+            return "rest", seconds
         return None
 
-    match = INTERVAL_PATTERN.search(text)
+    for pattern, unit in WORK_TOKEN_PATTERNS:
+        match = pattern.match(token)
+        if match:
+            return "work", unit, float(match.group(1)), 1
+
+    return None
+
+
+def _extract_nested_group(text):
+    """Best-effort extraction for the club's repeated-group shorthand, e.g.
+    "5 x (600m, 1 min rec, 400m)" or "3 x (4x400@5k, 1 min rec)". Each
+    comma-separated piece inside the parens is classified as work, rest, or
+    unquantifiable (dropped). Distinct work values become distinct segments
+    (repeat_count = outer reps x occurrences per rep) in first-occurrence
+    order, so a genuine pyramid (e.g. 600m, 600m, 400m) is represented
+    faithfully. Rest is only attached when the group reduces to a single
+    distinct work value — with multiple distinct work values there's no
+    single rest gap left to describe, and guessing one would be more
+    misleading than omitting it (rest doesn't factor into structure
+    matching, only into the completed-workout distance overlay).
+    """
+    match = NESTED_GROUP_PATTERN.search(text)
     if not match:
         return None
 
+    outer_count = int(match.group(1))
+    tokens = [token.strip() for token in match.group(2).split(",") if token.strip()]
+
+    work_values = []  # ordered [unit, value, occurrences_per_outer_rep]
+    rest_seconds = None
+    for token in tokens:
+        classified = _classify_inner_token(token)
+        if classified is None:
+            continue
+        if classified[0] == "work":
+            _, unit, value, occurrences = classified
+            existing = next((w for w in work_values if w[0] == unit and w[1] == value), None)
+            if existing:
+                existing[2] += occurrences
+            else:
+                work_values.append([unit, value, occurrences])
+        elif rest_seconds is None:
+            rest_seconds = classified[1]
+
+    if not work_values:
+        return None
+
+    segments = [{"kind": "warmup", "repeat_count": 1, "target_distance_meters": DEFAULT_WARMUP_COOLDOWN_METERS}]
+    summary_parts = []
+    is_uniform = len(work_values) == 1
+    for unit, value, occurrences in work_values:
+        repeat_count = outer_count * occurrences
+        work_segment, label = _work_segment_and_label(repeat_count, unit, value)
+        segments.append(work_segment)
+        summary_parts.append(label)
+        if is_uniform and rest_seconds is not None:
+            segments.append({"kind": "rest", "repeat_count": repeat_count, "target_duration_seconds": rest_seconds})
+    segments.append({"kind": "cooldown", "repeat_count": 1, "target_distance_meters": DEFAULT_WARMUP_COOLDOWN_METERS})
+
+    return {"segments": segments, "summary": " + ".join(summary_parts)}
+
+
+def _extract_flat_definition(text):
+    flat = _earliest_flat_match(text)
+    if not flat:
+        return None
+    match, unit = flat
+
     rep_count = int(match.group(1))
-    rep_distance = float(match.group(2))
+    rep_value = float(match.group(2))
+    recovery_seconds = _recovery_seconds(text[match.end():])
 
-    recovery_seconds = None
-    recovery_match = RECOVERY_PATTERN.search(text[match.end():])
-    if recovery_match:
-        if recovery_match.group(1):
-            recovery_seconds = float(recovery_match.group(1))
-        elif recovery_match.group(2):
-            recovery_seconds = float(recovery_match.group(2)) * 60
-
+    work_segment, summary = _work_segment_and_label(rep_count, unit, rep_value)
     segments = [
         {"kind": "warmup", "repeat_count": 1, "target_distance_meters": DEFAULT_WARMUP_COOLDOWN_METERS},
-        {"kind": "work", "repeat_count": rep_count, "target_distance_meters": rep_distance},
+        work_segment,
     ]
     if recovery_seconds is not None:
         segments.append({"kind": "rest", "repeat_count": rep_count, "target_duration_seconds": recovery_seconds})
     segments.append({"kind": "cooldown", "repeat_count": 1, "target_distance_meters": DEFAULT_WARMUP_COOLDOWN_METERS})
 
-    return {
-        "segments": segments,
-        "summary": f"{rep_count} x {int(rep_distance)}m",
-    }
+    return {"segments": segments, "summary": summary}
+
+
+def extract_structured_definition(text):
+    """Best-effort "N x <work>" interval extraction — see module docstring.
+    Tries the nested-group shorthand first (since when parens are present
+    they're the real structure), then falls back to a flat "N x <work>"
+    match anywhere in the text. Returns None if neither is found."""
+    if not text:
+        return None
+    return _extract_nested_group(text) or _extract_flat_definition(text)
 
 
 def parse_workbook(path):
@@ -179,7 +320,6 @@ def parse_workbook(path):
                 location=cell_text(row, "D"),
                 core_session=core_session,
                 track_session=track_session,
-                races=cell_text(row, "I"),
             )
 
             structured_definition = extract_structured_definition(core_session) or extract_structured_definition(
