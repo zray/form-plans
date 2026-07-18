@@ -20,19 +20,33 @@ Then commit and push `plans/` — the app fetches it over
 raw.githubusercontent.com, no server or Pages setup needed.
 
 Column layout mirrors the private Form repo's
-FormKit/Sources/FormKit/PlanGeneration/XLSXPlanSource.swift exactly
-(ported, not re-derived) so the two parsers can't silently disagree
-about where a session's date/description live:
+FormKit/Sources/FormKit/PlanGeneration/XLSXPlanSource.swift so the two
+parsers can't silently disagree about where a session's date/description
+live:
 
   - Column A: merged per month block, holding the 1st of that month (a
     "month anchor", not any individual session's actual date).
   - Column B: day name, sometimes with a note after a dash.
   - Column C: day-of-month integer.
-  - Column D: location (optional).
-  - Column E: "Core session" description.
-  - Column G: "800/1500" alternative session description (optional).
-  - Column I: "Potential Races" note — intentionally not extracted; it's a
-    calendar FYI about upcoming races, not part of that day's workout.
+  - A "Location" header cell: location (optional).
+  - A "Core session" header cell: the session most members do.
+  - An "800/1500" header cell: alternative session for members training
+    for those distances — this is an *alternative* to the core session,
+    not an addition to it, so it's labelled "Alternative (800/1500)"
+    rather than reading like a second required workout. When it's
+    identical text to the core session (some weeks the club puts the same
+    session in both columns), it's deduped down to just the one line.
+  - A "Potential Races" header cell: race notes for that date —
+    intentionally not extracted. It's a calendar FYI about upcoming races,
+    not part of that day's workout, and folding it into
+    `target_description` has previously caused a race mention to be
+    narrated as if it were the day's planned session.
+
+The Location/Core/800-1500 columns are located by matching the header
+row's own text (loosely — casing and exact wording have drifted between
+months), not by hardcoded column letters, since the club has reordered/
+renamed these columns before. B and C remain positionally derived from
+column A rather than header-driven.
 
 Structured-interval extraction (the one thing this script does that the
 Swift importer doesn't) is best-effort: a session description is only
@@ -67,7 +81,7 @@ SECOND_INTERVAL_PATTERN = re.compile(r"(\d+)\s*x\s*(\d+)\s*(?:s|sec|secs|second|
 # target follows, e.g. "4x400@5k" or "5 x 400 @ increasing pace" — the "@"
 # is what makes "400" unambiguously a distance rather than a bare number.
 DISTANCE_AT_PACE_PATTERN = re.compile(r"(\d+)\s*x\s*(\d+)\s*@", re.IGNORECASE)
-# The clubs's shorthand for a repeated group, e.g. "5 x (600m, 1 min rec,
+# The club's shorthand for a repeated group, e.g. "5 x (600m, 1 min rec,
 # 400m)" or "3 x (4x400@5k, 1 min rec), 4 min bet sets". A range like
 # "3-4 x (...)" takes the lower bound — repeat_count needs one concrete
 # number, and the lower bound is the conservative (never-overstated) choice.
@@ -109,11 +123,38 @@ def cell_date(row, column_letter):
     return None
 
 
+def resolve_header_columns(header_row):
+    """Locates each field's column by matching the header row's own cell
+    text (loose, case-insensitive) instead of assuming a fixed letter —
+    the club has reordered/renamed these columns before."""
+    columns = {"location": None, "core": None, "track": None}
+    for cell in header_row:
+        if cell.value is None:
+            continue
+        text = str(cell.value).strip().lower()
+        if not text:
+            continue
+        if columns["location"] is None and "location" in text:
+            columns["location"] = cell.column_letter
+        if columns["core"] is None and "core" in text:
+            columns["core"] = cell.column_letter
+        if columns["track"] is None and "800" in text and "1500" in text:
+            columns["track"] = cell.column_letter
+    return columns
+
+
 def build_description(day_info, location, core_session, track_session):
+    """The full session text — core workout (deduped/labelled against its
+    800/1500 alternative), plus location and same-day note. Race notes are
+    deliberately not included here or anywhere else in the output: they're
+    a calendar FYI about upcoming races, not part of that day's workout."""
     lines = []
-    if core_session:
+    if core_session and track_session and core_session != track_session:
         lines.append(f"Core: {core_session}")
-    if track_session:
+        lines.append(f"Alternative (800/1500): {track_session}")
+    elif core_session:
+        lines.append(f"Core: {core_session}")
+    elif track_session:
         lines.append(f"800/1500: {track_session}")
     if location:
         lines.append(f"Location: {location}")
@@ -291,6 +332,8 @@ def parse_workbook(path):
         if header_row_index is None:
             continue
 
+        columns = resolve_header_columns(rows[header_row_index])
+
         month_anchor = None
         for row in rows[header_row_index + 1:]:
             anchor = cell_date(row, "A")
@@ -310,14 +353,14 @@ def parse_workbook(path):
             except ValueError:
                 continue
 
-            core_session = cell_text(row, "E")
-            track_session = cell_text(row, "G")
+            core_session = cell_text(row, columns["core"]) if columns["core"] else None
+            track_session = cell_text(row, columns["track"]) if columns["track"] else None
             if core_session is None and track_session is None:
                 continue
 
             description = build_description(
                 day_info=cell_text(row, "B"),
-                location=cell_text(row, "D"),
+                location=cell_text(row, columns["location"]) if columns["location"] else None,
                 core_session=core_session,
                 track_session=track_session,
             )
