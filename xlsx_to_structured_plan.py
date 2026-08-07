@@ -31,11 +31,13 @@ live:
   - A "Location" header cell: location (optional).
   - A "Core session" header cell: the session most members do.
   - An "800/1500" header cell: alternative session for members training
-    for those distances — this is an *alternative* to the core session,
-    not an addition to it, so it's labelled "Alternative (800/1500)"
-    rather than reading like a second required workout. When it's
-    identical text to the core session (some weeks the club puts the same
-    session in both columns), it's deduped down to just the one line.
+    for those distances — an *alternative* to the core session, not an
+    addition to it, and not the session this plan's athlete runs, so it's
+    dropped entirely: neither its text nor its interval structure is
+    extracted. It's used only on a day the club listed no core session at
+    all, where it isn't an alternative to anything. (Mirrored app-side by
+    FormKit's `ClubSessionDescription`, which also strips it back out of
+    any plan JSON generated before this rule existed.)
   - A "Potential Races" header cell: race notes for that date —
     intentionally not extracted. It's a calendar FYI about upcoming races,
     not part of that day's workout, and folding it into
@@ -144,15 +146,24 @@ def resolve_header_columns(header_row):
 
 
 def build_description(day_info, location, core_session, track_session):
-    """The full session text — core workout (deduped/labelled against its
-    800/1500 alternative), plus location and same-day note. Race notes are
-    deliberately not included here or anywhere else in the output: they're
-    a calendar FYI about upcoming races, not part of that day's workout."""
+    """The full session text — the core workout, plus location and same-day
+    note.
+
+    The 800/1500 column is deliberately dropped: it's an *alternative* for
+    members racing those distances, not a second workout, and not the
+    session this plan's athlete runs. Emitting it (previously as an
+    "Alternative (800/1500):" line) put someone else's session in front of
+    the app's plan generation, its editorial prose, and its intensity
+    detection — which keyword-matches the whole description. It survives
+    only when the club listed nothing else that day, where it isn't an
+    alternative to anything.
+
+    Race notes are likewise not included here or anywhere else in the
+    output: they're a calendar FYI about upcoming races, not part of that
+    day's workout.
+    """
     lines = []
-    if core_session and track_session and core_session != track_session:
-        lines.append(f"Core: {core_session}")
-        lines.append(f"Alternative (800/1500): {track_session}")
-    elif core_session:
+    if core_session:
         lines.append(f"Core: {core_session}")
     elif track_session:
         lines.append(f"800/1500: {track_session}")
@@ -365,9 +376,21 @@ def parse_workbook(path):
                 track_session=track_session,
             )
 
-            structured_definition = extract_structured_definition(core_session) or extract_structured_definition(
-                track_session
-            )
+            # Structure comes from the core session only. Falling back to
+            # the 800/1500 column when the core text has no recognizable
+            # "N x <work>" pattern used to hand the app a structure — and
+            # therefore a distance, an intensity, and a matching target —
+            # belonging to a session the athlete never runs: e.g. a core
+            # "8k progression run" arriving as the alternative's "4 x 6
+            # min". A core session whose prose doesn't parse is meant to
+            # stay unstructured (structured_definition: null) and fall back
+            # to plain free text, exactly like any other unparseable row.
+            # The alternative is consulted only when the club listed no
+            # core session at all, matching build_description above.
+            if core_session:
+                structured_definition = extract_structured_definition(core_session)
+            else:
+                structured_definition = extract_structured_definition(track_session)
 
             sessions.append({
                 "date": session_date.isoformat(),
